@@ -1,0 +1,39 @@
+location            = "centralus"
+environment         = "prod"
+project_name        = "hubspoke"
+resource_group_name = "rg-hubspoke-prod"
+
+hub_vnet_cidr           = "10.0.0.0/16"
+hub_gateway_subnet_cidr = "10.0.0.0/27"
+hub_shared_subnet_cidr  = "10.0.1.0/24"
+
+frontend_vnet_cidr       = "10.1.0.0/16"
+frontend_app_subnet_cidr = "10.1.1.0/24"
+frontend_pe_subnet_cidr  = "10.1.2.0/24"
+
+backend_vnet_cidr        = "10.2.0.0/16"
+backend_func_subnet_cidr = "10.2.1.0/24"
+backend_pe_subnet_cidr   = "10.2.2.0/24"
+
+# Non-AZ VpnGw1 is blocked on new subscriptions — use AZ SKU
+# Public IP must include zones = ["1","2","3"] for AZ SKUs (see vpn-gateway module)
+vpn_gateway_sku        = "VpnGw1AZ"
+vpn_gateway_generation = "Generation1"
+
+# Shared Linux plan for Web App + Function App (needs Microsoft.Web App Service quota > 0)
+app_service_sku  = "B1"
+function_app_sku = "B1"
+
+web_app_name      = "app-hubspoke-frontend"
+function_app_name = "func-hubspoke-backend"
+
+# MUST be globally unique — change the suffix if create fails
+sql_server_name    = "sql-hubspoke-prod-CHANGE_ME"
+sql_database_name  = "sqldb-hubspoke"
+sql_admin_login    = "sqladminuser"
+sql_admin_password = "ChangeMe_Str0ng_P@ssw0rd!"
+sql_sku_name       = "Basic"
+
+tags = {
+  owner = "platform-team"
+}
